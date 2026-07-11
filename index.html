@@ -68,6 +68,16 @@
             border-color: var(--primary);
         }
 
+        /* ── Touch devices: no custom cursor, use native cursor everywhere ── */
+        @media (hover: none), (pointer: coarse) {
+            * { cursor: auto !important; }
+            .cursor-dot,
+            .cursor-outline,
+            .noise {
+                display: none !important;
+            }
+        }
+
         .noise {
             position: fixed;
             top: 0;
@@ -284,7 +294,7 @@
 
         .typo-name {
             font-family: 'Syne', sans-serif;
-            font-size: clamp(2rem, 5vw, 4rem);
+            font-size: clamp(1.5rem, 5vw, 4rem);
             font-weight: 700;
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s;
         }
@@ -384,6 +394,7 @@
             cursor: none;
         }
 
+        /* ── Mobile / small-screen responsive adjustments ── */
         @media (max-width: 768px) {
             .cert-preview { display: none; }
         }
@@ -392,6 +403,26 @@
             .section-typo { padding: 6rem 1.5rem; }
             .typo-meta { gap: 1.5rem; }
             .typo-preview { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .typo-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            .typo-meta {
+                gap: 1rem;
+                font-size: 0.7rem;
+            }
+            .typo-item { padding: 2rem 0; }
+            .section-title { margin-bottom: 2.5rem; }
+            .timeline-line { left: 15px; }
+            .timeline-dot { left: 9px; width: 14px; height: 14px; }
+        }
+
+        @media (max-width: 480px) {
+            .float-anim { animation-duration: 5s; }
         }
     </style>
     <base target="_blank">
@@ -403,7 +434,7 @@
     <div class="noise"></div>
 
     <!-- Navigation -->
-    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 bg-black/80 backdrop-blur-md border-b border-white/5">
+    <nav class="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 py-4 bg-black/80 backdrop-blur-md border-b border-white/5">
         <div class="flex justify-between items-center max-w-7xl mx-auto">
             <a href="#" class="font-display text-2xl font-bold tracking-tighter hover-target" data-cursor="hover">
                 PN<span class="text-[var(--primary)]">.</span>
@@ -417,30 +448,30 @@
                     Let's Talk
                 </a>
             </div>
-            <button class="md:hidden text-2xl hover-target" data-cursor="hover" onclick="toggleMenu()">☰</button>
+            <button class="md:hidden text-2xl hover-target p-2 -mr-2" data-cursor="hover" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
         </div>
     </nav>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-black z-40 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
-        <div class="text-center space-y-8">
-            <a href="#about" class="block text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">About</a>
-            <a href="#experience" class="block text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Experience</a>
-            <a href="#projects" class="block text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Projects</a>
-            <a href="#skills" class="block text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Skills</a>
-            <a href="#contact" class="block text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Contact</a>
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-40 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500 px-6">
+        <div class="text-center space-y-6 sm:space-y-8">
+            <a href="#about" class="block text-3xl sm:text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">About</a>
+            <a href="#experience" class="block text-3xl sm:text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Experience</a>
+            <a href="#projects" class="block text-3xl sm:text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Projects</a>
+            <a href="#skills" class="block text-3xl sm:text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Skills</a>
+            <a href="#contact" class="block text-3xl sm:text-4xl font-display font-bold hover:text-[var(--primary)] transition-colors" onclick="toggleMenu()">Contact</a>
         </div>
     </div>
 
     <!-- Hero -->
-    <section class="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-36 pb-16">
+    <section class="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-32 sm:pt-36 pb-16">
         <canvas id="hero-canvas"></canvas>
 
         <div class="relative z-10 text-center px-4 max-w-6xl mx-auto">
-            <div class="mb-4 text-[var(--secondary)] text-sm uppercase tracking-[0.3em] font-medium opacity-0" id="hero-subtitle">
+            <div class="mb-4 text-[var(--secondary)] text-xs sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.3em] font-medium opacity-0" id="hero-subtitle">
                 Data Analyst · Business Intelligence · Power BI Specialist
             </div>
 
-            <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-6">
+            <h1 class="font-display text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-6">
                 <span class="block overflow-hidden">
                     <span class="inline-block translate-y-full" id="hero-line1">I Turn</span>
                 </span>
@@ -452,18 +483,18 @@
                 </span>
             </h1>
 
-            <p class="text-lg md:text-xl text-gray-400 max-w-xl mx-auto mb-12 opacity-0 leading-relaxed" id="hero-desc">
+            <p class="text-base sm:text-lg md:text-xl text-gray-400 max-w-xl mx-auto mb-10 sm:mb-12 leading-relaxed opacity-0" id="hero-desc">
                 B.Tech ITDA student at Alliance University, focused on AI/ML and Data Analytics.
                 I build interactive Power BI dashboards, model data with DAX, and turn raw datasets into decisions that matter.
             </p>
 
             <div class="flex flex-wrap gap-4 justify-center opacity-0" id="hero-cta">
-                <a href="#projects" class="magnetic-btn group relative px-8 py-4 bg-[var(--primary)] rounded-full font-medium overflow-hidden hover-target" data-cursor="hover">
+                <a href="#projects" class="magnetic-btn group relative px-6 sm:px-8 py-3.5 sm:py-4 bg-[var(--primary)] rounded-full font-medium overflow-hidden hover-target text-sm sm:text-base" data-cursor="hover">
                     <span class="relative z-10">View Projects</span>
                     <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
                     <span class="absolute inset-0 flex items-center justify-center text-black opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20">View Projects</span>
                 </a>
-                <a href="#contact" class="magnetic-btn px-8 py-4 border border-white/30 rounded-full font-medium hover:bg-white/10 transition-all hover-target" data-cursor="hover">
+                <a href="#contact" class="magnetic-btn px-6 sm:px-8 py-3.5 sm:py-4 border border-white/30 rounded-full font-medium hover:bg-white/10 transition-all hover-target text-sm sm:text-base" data-cursor="hover">
                     Get in Touch
                 </a>
             </div>
@@ -471,41 +502,41 @@
     </section>
 
     <!-- Marquee -->
-    <div class="mt-12 py-8 border-y border-white/10 bg-[var(--dark)] relative z-20">
+    <div class="mt-12 py-6 sm:py-8 border-y border-white/10 bg-[var(--dark)] relative z-20">
         <div class="marquee-container">
-            <div class="marquee-content font-display text-4xl md:text-6xl font-bold uppercase tracking-tighter">
-                <span class="mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Power BI</span>
-                <span class="mx-8 text-[var(--primary)]">SQL</span>
-                <span class="mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Python</span>
-                <span class="mx-8 text-[var(--secondary)]">DAX</span>
-                <span class="mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Power Query</span>
-                <span class="mx-8 text-[var(--accent)]">Excel</span>
-                <span class="mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">C++</span>
-                <span class="mx-8 text-[var(--primary)]">Data Modeling</span>
-                <span class="mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Power BI</span>
-                <span class="mx-8 text-[var(--secondary)]">SQL</span>
-                <span class="mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Python</span>
-                <span class="mx-8 text-[var(--accent)]">DAX</span>
+            <div class="marquee-content font-display text-2xl sm:text-4xl md:text-6xl font-bold uppercase tracking-tighter">
+                <span class="mx-4 sm:mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Power BI</span>
+                <span class="mx-4 sm:mx-8 text-[var(--primary)]">SQL</span>
+                <span class="mx-4 sm:mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Python</span>
+                <span class="mx-4 sm:mx-8 text-[var(--secondary)]">DAX</span>
+                <span class="mx-4 sm:mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Power Query</span>
+                <span class="mx-4 sm:mx-8 text-[var(--accent)]">Excel</span>
+                <span class="mx-4 sm:mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">C++</span>
+                <span class="mx-4 sm:mx-8 text-[var(--primary)]">Data Modeling</span>
+                <span class="mx-4 sm:mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Power BI</span>
+                <span class="mx-4 sm:mx-8 text-[var(--secondary)]">SQL</span>
+                <span class="mx-4 sm:mx-8 text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.3);">Python</span>
+                <span class="mx-4 sm:mx-8 text-[var(--accent)]">DAX</span>
             </div>
         </div>
     </div>
 
     <!-- About -->
-    <section id="about" class="relative py-32 px-6 overflow-hidden">
+    <section id="about" class="relative py-20 sm:py-32 px-6 overflow-hidden">
         <div class="max-w-7xl mx-auto">
             <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="relative">
-                    <div class="relative aspect-square max-w-md xl:max-w-lg mx-auto">
+                <div class="relative mt-8 sm:mt-0">
+                    <div class="relative aspect-square max-w-xs sm:max-w-md xl:max-w-lg mx-auto">
                         <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] rounded-3xl transform rotate-6 opacity-20"></div>
                         <div class="absolute inset-0 bg-gradient-to-br from-[var(--secondary)] to-[var(--accent)] rounded-3xl transform -rotate-3 opacity-20"></div>
-                        <div class="relative bg-gray-900 rounded-3xl overflow-hidden aspect-square float-anim p-8 flex items-center justify-center">
-                            <div class="code-block w-full h-full p-6 text-sm overflow-hidden">
+                        <div class="relative bg-gray-900 rounded-3xl overflow-hidden aspect-square float-anim p-4 sm:p-8 flex items-center justify-center">
+                            <div class="code-block w-full h-full p-4 sm:p-6 text-[11px] sm:text-sm overflow-hidden">
                                 <div class="flex gap-2 mb-4">
                                     <div class="w-3 h-3 rounded-full bg-red-500"></div>
                                     <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
                                     <div class="w-3 h-3 rounded-full bg-green-500"></div>
                                 </div>
-                                <pre class="text-gray-300 leading-relaxed">
+                                <pre class="text-gray-300 leading-relaxed whitespace-pre-wrap break-words">
 <span class="code-keyword">const</span> <span class="code-function">analyst</span> = {
   <span class="code-string">name</span>: <span class="code-string">"Prateek Ninganuri"</span>,
   <span class="code-string">role</span>: <span class="code-string">"Data Analyst / AI-ML Enthusiast"</span>,
@@ -524,27 +555,27 @@
                         </div>
                     </div>
 
-                    <div class="absolute -top-4 -right-4 bg-[var(--primary)] text-white px-4 py-2 rounded-full text-sm font-bold transform rotate-12 float-anim" style="animation-delay: 1s;">
+                    <div class="absolute -top-4 -right-2 sm:-right-4 bg-[var(--primary)] text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transform rotate-12 float-anim" style="animation-delay: 1s;">
                         AI/ML Enthusiast
                     </div>
-                    <div class="absolute -bottom-4 -left-4 bg-[var(--secondary)] text-black px-4 py-2 rounded-full text-sm font-bold transform -rotate-6 float-anim" style="animation-delay: 2s;">
+                    <div class="absolute -bottom-4 -left-2 sm:-left-4 bg-[var(--secondary)] text-black px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transform -rotate-6 float-anim" style="animation-delay: 2s;">
                         B.Tech ITDA
                     </div>
 
                     <!-- Profile photo: replace the src below ("your-photo.jpg") with your own image file -->
-                    <div class="absolute -top-8 -left-8 w-32 h-32 md:w-40 md:h-40 rounded-2xl overflow-hidden border-4 border-[var(--dark)] shadow-2xl transform -rotate-6 float-anim bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] z-20" style="animation-delay: 0.5s;">
+                    <div class="absolute -top-6 -left-4 sm:-top-8 sm:-left-8 w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-2xl overflow-hidden border-4 border-[var(--dark)] shadow-2xl transform -rotate-6 float-anim bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] z-20" style="animation-delay: 0.5s;">
                         <img src="WhatsApp Image 2026-07-11 at 8.10.09 PM.jpeg" alt="Prateek Ninganuri" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="w-full h-full items-center justify-center text-3xl font-display font-bold text-white" style="display:none;">PN</div>
+                        <div class="w-full h-full items-center justify-center text-xl sm:text-3xl font-display font-bold text-white" style="display:none;">PN</div>
                     </div>
                 </div>
 
                 <div>
-                    <h2 class="font-display text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                    <h2 class="font-display text-4xl sm:text-5xl md:text-7xl font-bold mb-6 sm:mb-8 leading-tight">
                         The <span class="gradient-text">Data</span><br>
                         Analyst
                     </h2>
 
-                    <div class="space-y-6 text-lg text-gray-400 leading-relaxed">
+                    <div class="space-y-5 sm:space-y-6 text-base sm:text-lg text-gray-400 leading-relaxed">
                         <p>
                             I am Prateek Ninganuri, a second-year <strong class="text-white">B.Tech ITDA</strong> student at <strong class="text-white">Alliance University</strong> with a strong interest in Data Analytics, Business Intelligence, and Artificial Intelligence.
                         </p>
@@ -556,18 +587,18 @@
                         </p>
                     </div>
 
-                    <div class="mt-12 grid grid-cols-3 gap-8">
+                    <div class="mt-10 sm:mt-12 grid grid-cols-3 gap-4 sm:gap-8">
                         <div class="text-center">
-                            <div class="font-display text-4xl font-bold text-[var(--primary)] mb-2 counter" data-target="4">0</div>
-                            <div class="text-sm text-gray-500 uppercase tracking-wider">Certifications</div>
+                            <div class="font-display text-2xl sm:text-4xl font-bold text-[var(--primary)] mb-2 counter" data-target="4">0</div>
+                            <div class="text-[11px] sm:text-sm text-gray-500 uppercase tracking-wider">Certifications</div>
                         </div>
                         <div class="text-center">
-                            <div class="font-display text-4xl font-bold text-[var(--secondary)] mb-2">AI/ML</div>
-                            <div class="text-sm text-gray-500 uppercase tracking-wider">Primary Focus</div>
+                            <div class="font-display text-2xl sm:text-4xl font-bold text-[var(--secondary)] mb-2">AI/ML</div>
+                            <div class="text-[11px] sm:text-sm text-gray-500 uppercase tracking-wider">Primary Focus</div>
                         </div>
                         <div class="text-center">
-                            <div class="font-display text-4xl font-bold text-[var(--accent)] mb-2">2029</div>
-                            <div class="text-sm text-gray-500 uppercase tracking-wider">Expected Grad</div>
+                            <div class="font-display text-2xl sm:text-4xl font-bold text-[var(--accent)] mb-2">2029</div>
+                            <div class="text-[11px] sm:text-sm text-gray-500 uppercase tracking-wider">Expected Grad</div>
                         </div>
                     </div>
                 </div>
@@ -576,29 +607,29 @@
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="relative py-32 px-6 bg-neutral-900">
+    <section id="experience" class="relative py-20 sm:py-32 px-6 bg-neutral-900">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-20">
+            <div class="text-center mb-14 sm:mb-20">
                 <span class="text-[var(--primary)] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">Career Path</span>
-                <h2 class="font-display text-5xl md:text-7xl font-bold">Experience</h2>
+                <h2 class="font-display text-4xl sm:text-5xl md:text-7xl font-bold">Experience</h2>
             </div>
 
-            <div class="relative space-y-12">
+            <div class="relative space-y-10 sm:space-y-12">
                 <div class="timeline-line"></div>
 
-                <div class="relative pl-16">
+                <div class="relative pl-10 sm:pl-16">
                     <div class="timeline-dot"></div>
-                    <div class="bg-black/50 border border-white/10 rounded-3xl p-8 hover:border-[var(--primary)] transition-all duration-500 hover-target" data-cursor="hover">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                    <div class="bg-black/50 border border-white/10 rounded-3xl p-5 sm:p-8 hover:border-[var(--primary)] transition-all duration-500 hover-target" data-cursor="hover">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
                             <div>
-                                <h3 class="font-display text-2xl font-bold mb-1">Bachelor of Technology, ITDA</h3>
-                                <div class="text-[var(--primary)] font-medium">Alliance University · Bengaluru</div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold mb-1">Bachelor of Technology, ITDA</h3>
+                                <div class="text-[var(--primary)] font-medium text-sm sm:text-base">Alliance University · Bengaluru</div>
                             </div>
-                            <div class="mt-2 md:mt-0 text-sm text-gray-500 bg-white/5 px-4 py-2 rounded-full">
+                            <div class="text-xs sm:text-sm text-gray-500 bg-white/5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full self-start md:self-auto">
                                 Sep 2025 – May 2029
                             </div>
                         </div>
-                        <p class="text-gray-400 leading-relaxed mb-4">
+                        <p class="text-gray-400 leading-relaxed mb-4 text-sm sm:text-base">
                             Pursuing a B.Tech in IT & Data Analytics at the Alliance School of Advanced Computing, with coursework spanning advanced calculus, physics, electronics, embedded systems, and data structures & algorithms.
                         </p>
                         <div class="flex flex-wrap gap-2">
@@ -610,19 +641,19 @@
                     </div>
                 </div>
 
-                <div class="relative pl-16">
+                <div class="relative pl-10 sm:pl-16">
                     <div class="timeline-dot" style="background: var(--secondary);"></div>
-                    <div class="bg-black/50 border border-white/10 rounded-3xl p-8 hover:border-[var(--secondary)] transition-all duration-500 hover-target" data-cursor="hover">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                    <div class="bg-black/50 border border-white/10 rounded-3xl p-5 sm:p-8 hover:border-[var(--secondary)] transition-all duration-500 hover-target" data-cursor="hover">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
                             <div>
-                                <h3 class="font-display text-2xl font-bold mb-1">Self-Directed Certifications</h3>
-                                <div class="text-[var(--secondary)] font-medium">Power BI · SQL · Python · DAX</div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold mb-1">Self-Directed Certifications</h3>
+                                <div class="text-[var(--secondary)] font-medium text-sm sm:text-base">Power BI · SQL · Python · DAX</div>
                             </div>
-                            <div class="mt-2 md:mt-0 text-sm text-gray-500 bg-white/5 px-4 py-2 rounded-full">
+                            <div class="text-xs sm:text-sm text-gray-500 bg-white/5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full self-start md:self-auto">
                                 Ongoing
                             </div>
                         </div>
-                        <p class="text-gray-400 leading-relaxed mb-4">
+                        <p class="text-gray-400 leading-relaxed mb-4 text-sm sm:text-base">
                             Building end-to-end analytics projects, including interactive Power BI dashboards with data modeling, advanced DAX calculations, and visualization techniques for data-driven decision-making.
                         </p>
                         <div class="flex flex-wrap gap-2">
@@ -709,24 +740,24 @@
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="relative py-32 px-6 bg-neutral-900">
+    <section id="skills" class="relative py-20 sm:py-32 px-6 bg-neutral-900">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20">
+            <div class="text-center mb-14 sm:mb-20">
                 <span class="text-[var(--accent)] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">Data Toolkit</span>
-                <h2 class="font-display text-5xl md:text-7xl font-bold">Skills</h2>
+                <h2 class="font-display text-4xl sm:text-5xl md:text-7xl font-bold">Skills</h2>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 <!-- Frontend -->
-                <div class="group relative p-8 rounded-3xl bg-black/50 border border-white/10 hover:border-[var(--primary)] transition-all duration-500 hover-target h-full" data-cursor="hover">
+                <div class="group relative p-6 sm:p-8 rounded-3xl bg-black/50 border border-white/10 hover:border-[var(--primary)] transition-all duration-500 hover-target h-full" data-cursor="hover">
                     <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <div class="relative z-10">
-                        <div class="w-16 h-16 bg-[var(--primary)]/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <svg class="w-8 h-8 text-[var(--primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-[var(--primary)]/20 rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[var(--primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                             </svg>
                         </div>
-                        <h3 class="font-display text-2xl font-bold mb-6">Data Analytics</h3>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold mb-5 sm:mb-6">Data Analytics</h3>
                         <div class="space-y-4">
                             <div>
                                 <div class="flex justify-between mb-1"><span class="text-sm text-gray-400">SQL</span><span class="text-sm text-[var(--primary)]">90%</span></div>
@@ -749,15 +780,15 @@
                 </div>
 
                 <!-- Backend -->
-                <div class="group relative p-8 rounded-3xl bg-black/50 border border-white/10 hover:border-[var(--secondary)] transition-all duration-500 hover-target h-full" data-cursor="hover">
+                <div class="group relative p-6 sm:p-8 rounded-3xl bg-black/50 border border-white/10 hover:border-[var(--secondary)] transition-all duration-500 hover-target h-full" data-cursor="hover">
                     <div class="absolute inset-0 bg-gradient-to-br from-[var(--secondary)]/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <div class="relative z-10">
-                        <div class="w-16 h-16 bg-[var(--secondary)]/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <svg class="w-8 h-8 text-[var(--secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-[var(--secondary)]/20 rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[var(--secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
                             </svg>
                         </div>
-                        <h3 class="font-display text-2xl font-bold mb-6">BI & Visualization</h3>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold mb-5 sm:mb-6">BI & Visualization</h3>
                         <div class="space-y-4">
                             <div>
                                 <div class="flex justify-between mb-1"><span class="text-sm text-gray-400">Power BI</span><span class="text-sm text-[var(--secondary)]">92%</span></div>
@@ -780,15 +811,15 @@
                 </div>
 
                 <!-- Database & Tools -->
-                <div class="group relative p-8 rounded-3xl bg-black/50 border border-white/10 hover:border-[var(--accent)] transition-all duration-500 hover-target h-full" data-cursor="hover">
+                <div class="group relative p-6 sm:p-8 rounded-3xl bg-black/50 border border-white/10 hover:border-[var(--accent)] transition-all duration-500 hover-target h-full" data-cursor="hover">
                     <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <div class="relative z-10">
-                        <div class="w-16 h-16 bg-[var(--accent)]/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <svg class="w-8 h-8 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-[var(--accent)]/20 rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
                             </svg>
                         </div>
-                        <h3 class="font-display text-2xl font-bold mb-6">Programming & Tools</h3>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold mb-5 sm:mb-6">Programming & Tools</h3>
                         <div class="space-y-4">
                             <div>
                                 <div class="flex justify-between mb-1"><span class="text-sm text-gray-400">Python</span><span class="text-sm text-[var(--accent)]">88%</span></div>
@@ -811,47 +842,47 @@
                 </div>
             </div>
 
-            <div class="mt-16 text-center">
+            <div class="mt-12 sm:mt-16 text-center">
                 <h3 class="text-sm uppercase tracking-[0.3em] text-gray-500 mb-6">Also Familiar With</h3>
-                <div class="flex flex-wrap justify-center gap-3">
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">Machine Learning</span>
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors hover-target" data-cursor="hover">Artificial Intelligence</span>
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors hover-target" data-cursor="hover">Statistics</span>
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">Deep Learning</span>
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors hover-target" data-cursor="hover">Embedded Systems</span>
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors hover-target" data-cursor="hover">Copilot for Excel</span>
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">Problem Solving</span>
-                    <span class="px-4 py-2 bg-white/5 rounded-full text-sm border border-white/10 hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors hover-target" data-cursor="hover">Storytelling with Data</span>
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">Machine Learning</span>
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors hover-target" data-cursor="hover">Artificial Intelligence</span>
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors hover-target" data-cursor="hover">Statistics</span>
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">Deep Learning</span>
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors hover-target" data-cursor="hover">Embedded Systems</span>
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors hover-target" data-cursor="hover">Copilot for Excel</span>
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">Problem Solving</span>
+                    <span class="px-3 sm:px-4 py-2 bg-white/5 rounded-full text-xs sm:text-sm border border-white/10 hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors hover-target" data-cursor="hover">Storytelling with Data</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Certifications -->
-    <section class="relative py-32 px-6">
+    <section class="relative py-20 sm:py-32 px-6">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16">
+            <div class="text-center mb-12 sm:mb-16">
                 <span class="text-[var(--primary)] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">Credentials</span>
-                <h2 class="font-display text-5xl md:text-6xl font-bold">Certifications</h2>
+                <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold">Certifications</h2>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid md:grid-cols-2 gap-4 sm:gap-6">
                 <!-- Replace each data-cert URL below with a scan/photo of your actual certificate -->
-                <div class="cert-card bg-neutral-900 rounded-3xl p-8 border border-white/10 hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.11 PM (1).jpeg">
-                    <div class="text-[var(--primary)] text-sm uppercase tracking-wider mb-2">Certification</div>
-                    <div class="font-display text-2xl font-bold">Excel and Copilot Fundamentals</div>
+                <div class="cert-card bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.11 PM (1).jpeg">
+                    <div class="text-[var(--primary)] text-xs sm:text-sm uppercase tracking-wider mb-2">Certification</div>
+                    <div class="font-display text-xl sm:text-2xl font-bold">Excel and Copilot Fundamentals</div>
                 </div>
-                <div class="cert-card bg-neutral-900 rounded-3xl p-8 border border-white/10 hover:border-[var(--secondary)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.12 PM (1).jpeg">
-                    <div class="text-[var(--secondary)] text-sm uppercase tracking-wider mb-2">Certification</div>
-                    <div class="font-display text-2xl font-bold">Python Programming Fundamentals</div>
+                <div class="cert-card bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-[var(--secondary)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.12 PM (1).jpeg">
+                    <div class="text-[var(--secondary)] text-xs sm:text-sm uppercase tracking-wider mb-2">Certification</div>
+                    <div class="font-display text-xl sm:text-2xl font-bold">Python Programming Fundamentals</div>
                 </div>
-                <div class="cert-card bg-neutral-900 rounded-3xl p-8 border border-white/10 hover:border-[var(--accent)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.11 PM.jpeg">
-                    <div class="text-[var(--accent)] text-sm uppercase tracking-wider mb-2">Certification</div>
-                    <div class="font-display text-2xl font-bold">Mathematics for Computer Science</div>
+                <div class="cert-card bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-[var(--accent)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.11 PM.jpeg">
+                    <div class="text-[var(--accent)] text-xs sm:text-sm uppercase tracking-wider mb-2">Certification</div>
+                    <div class="font-display text-xl sm:text-2xl font-bold">Mathematics for Computer Science</div>
                 </div>
-                <div class="cert-card bg-neutral-900 rounded-3xl p-8 border border-white/10 hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.12 PM.jpeg">
-                    <div class="text-[var(--primary)] text-sm uppercase tracking-wider mb-2">Certification</div>
-                    <div class="font-display text-2xl font-bold">Work Smarter with Microsoft Excel</div>
+                <div class="cert-card bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover" data-cert="WhatsApp Image 2026-07-11 at 8.12.12 PM.jpeg">
+                    <div class="text-[var(--primary)] text-xs sm:text-sm uppercase tracking-wider mb-2">Certification</div>
+                    <div class="font-display text-xl sm:text-2xl font-bold">Work Smarter with Microsoft Excel</div>
                 </div>
             </div>
 
@@ -860,8 +891,8 @@
                 <img src="" alt="Certificate Preview" id="cert-preview-img">
             </div>
 
-            <div class="mt-12 text-center">
-                <a href="https://www.linkedin.com/in/prateek-ninganuri-383b49367/details/certifications/" target="_blank" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all hover-target" data-cursor="hover">
+            <div class="mt-10 sm:mt-12 text-center">
+                <a href="https://www.linkedin.com/in/prateek-ninganuri-383b49367/details/certifications/" target="_blank" class="magnetic-btn inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all hover-target text-sm sm:text-base text-center" data-cursor="hover">
                     View Full Profile on LinkedIn
                 </a>
             </div>
@@ -869,76 +900,76 @@
     </section>
 
     <!-- GitHub Activity -->
-    <section class="relative py-32 px-6 bg-neutral-900">
+    <section class="relative py-20 sm:py-32 px-6 bg-neutral-900">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16">
+            <div class="text-center mb-12 sm:mb-16">
                 <span class="text-[var(--secondary)] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">Open Source</span>
-                <h2 class="font-display text-5xl md:text-6xl font-bold">GitHub Activity</h2>
+                <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold">GitHub Activity</h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-6 mb-10">
-                <div class="bg-black/50 rounded-3xl p-8 border border-white/10 text-center hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover">
-                    <div class="font-display text-5xl font-bold text-[var(--primary)] mb-2">10+</div>
-                    <div class="text-gray-400">Repositories</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-10">
+                <div class="bg-black/50 rounded-3xl p-6 sm:p-8 border border-white/10 text-center hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover">
+                    <div class="font-display text-4xl sm:text-5xl font-bold text-[var(--primary)] mb-2">10+</div>
+                    <div class="text-gray-400 text-sm sm:text-base">Repositories</div>
                 </div>
-                <div class="bg-black/50 rounded-3xl p-8 border border-white/10 text-center hover:border-[var(--secondary)] transition-all hover-target" data-cursor="hover">
-                    <div class="font-display text-5xl font-bold text-[var(--secondary)] mb-2">100+</div>
-                    <div class="text-gray-400">Commits This Year</div>
+                <div class="bg-black/50 rounded-3xl p-6 sm:p-8 border border-white/10 text-center hover:border-[var(--secondary)] transition-all hover-target" data-cursor="hover">
+                    <div class="font-display text-4xl sm:text-5xl font-bold text-[var(--secondary)] mb-2">100+</div>
+                    <div class="text-gray-400 text-sm sm:text-base">Commits This Year</div>
                 </div>
-                <div class="bg-black/50 rounded-3xl p-8 border border-white/10 text-center hover:border-[var(--accent)] transition-all hover-target" data-cursor="hover">
-                    <div class="font-display text-5xl font-bold text-[var(--accent)] mb-2">5+</div>
-                    <div class="text-gray-400">Analytics Projects</div>
+                <div class="bg-black/50 rounded-3xl p-6 sm:p-8 border border-white/10 text-center hover:border-[var(--accent)] transition-all hover-target" data-cursor="hover">
+                    <div class="font-display text-4xl sm:text-5xl font-bold text-[var(--accent)] mb-2">5+</div>
+                    <div class="text-gray-400 text-sm sm:text-base">Analytics Projects</div>
                 </div>
             </div>
 
             <!-- Contribution graph: replace "your-github-username" below with your actual GitHub username -->
-            <div class="bg-black/50 rounded-3xl p-6 md:p-8 border border-white/10 overflow-x-auto">
+            <div class="bg-black/50 rounded-3xl p-4 sm:p-6 md:p-8 border border-white/10 overflow-x-auto">
                 <img src="https://ghchart.rshah.org/FF3366/prateek-ninganuri" alt="GitHub Contribution Graph" class="w-full min-w-[600px]">
             </div>
 
           
 
-            <div class="mt-12 text-center">
-                <a href="https://github.com/prateek-ninganuri" target="_blank" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all hover-target" data-cursor="hover">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <div class="mt-10 sm:mt-12 text-center">
+                <a href="https://github.com/prateek-ninganuri" target="_blank" class="magnetic-btn inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all hover-target text-sm sm:text-base" data-cursor="hover">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                     </svg>
-                    Visit GitHub Profile
+                    <span>Visit GitHub Profile</span>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- LeetCode Activity -->
-    <section class="relative py-32 px-6">
+    <section class="relative py-20 sm:py-32 px-6">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16">
+            <div class="text-center mb-12 sm:mb-16">
                 <span class="text-[var(--accent)] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">Problem Solving</span>
-                <h2 class="font-display text-5xl md:text-6xl font-bold">LeetCode Activity</h2>
+                <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold">LeetCode Activity</h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-6 mb-10">
-                <div class="bg-neutral-900 rounded-3xl p-8 border border-white/10 text-center hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover">
-                    <div class="font-display text-5xl font-bold text-[var(--primary)] mb-2">50+</div>
-                    <div class="text-gray-400">Problems Solved</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-10">
+                <div class="bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-white/10 text-center hover:border-[var(--primary)] transition-all hover-target" data-cursor="hover">
+                    <div class="font-display text-4xl sm:text-5xl font-bold text-[var(--primary)] mb-2">50+</div>
+                    <div class="text-gray-400 text-sm sm:text-base">Problems Solved</div>
                 </div>
-                <div class="bg-neutral-900 rounded-3xl p-8 border border-white/10 text-center hover:border-[var(--secondary)] transition-all hover-target" data-cursor="hover">
-                    <div class="font-display text-5xl font-bold text-[var(--secondary)] mb-2">C++</div>
-                    <div class="text-gray-400">Primary Language</div>
+                <div class="bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-white/10 text-center hover:border-[var(--secondary)] transition-all hover-target" data-cursor="hover">
+                    <div class="font-display text-4xl sm:text-5xl font-bold text-[var(--secondary)] mb-2">C++</div>
+                    <div class="text-gray-400 text-sm sm:text-base">Primary Language</div>
                 </div>
-                <div class="bg-neutral-900 rounded-3xl p-8 border border-white/10 text-center hover:border-[var(--accent)] transition-all hover-target" data-cursor="hover">
-                    <div class="font-display text-5xl font-bold text-[var(--accent)] mb-2">DSA</div>
-                    <div class="text-gray-400">Daily Practice</div>
+                <div class="bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-white/10 text-center hover:border-[var(--accent)] transition-all hover-target" data-cursor="hover">
+                    <div class="font-display text-4xl sm:text-5xl font-bold text-[var(--accent)] mb-2">DSA</div>
+                    <div class="text-gray-400 text-sm sm:text-base">Daily Practice</div>
                 </div>
             </div>
 
             <!-- LeetCode activity heatmap: replace "your-leetcode-username" below with your actual LeetCode username -->
-            <div class="bg-neutral-900 rounded-3xl p-6 md:p-8 border border-white/10 overflow-x-auto">
+            <div class="bg-neutral-900 rounded-3xl p-4 sm:p-6 md:p-8 border border-white/10 overflow-x-auto">
                 <img src="https://leetcard.jacoblin.cool/prateek_ninganuri?theme=dark&font=Space%20Grotesk&ext=heatmap" alt="LeetCode Activity Heatmap" class="w-full min-w-[600px]">
             </div>
 
-            <div class="mt-12 text-center">
-                <a href="https://leetcode.com/prateek_ninganuri" target="_blank" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all hover-target" data-cursor="hover">
+            <div class="mt-10 sm:mt-12 text-center">
+                <a href="https://leetcode.com/prateek_ninganuri" target="_blank" class="magnetic-btn inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all hover-target text-sm sm:text-base" data-cursor="hover">
                     Visit LeetCode Profile
                 </a>
             </div>
@@ -946,25 +977,25 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="relative py-32 px-6 bg-neutral-900">
+    <section id="contact" class="relative py-20 sm:py-32 px-6 bg-neutral-900">
         <div class="max-w-4xl mx-auto text-center">
             <span class="text-[var(--secondary)] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">Get in Touch</span>
-            <h2 class="font-display text-6xl md:text-8xl font-bold mb-8">
+            <h2 class="font-display text-4xl sm:text-6xl md:text-8xl font-bold mb-6 sm:mb-8">
                 Let's Build<br>
                 <span class="gradient-text">Something Insightful</span>
             </h2>
-            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+            <p class="text-base sm:text-xl text-gray-400 mb-10 sm:mb-12 max-w-2xl mx-auto">
                 Seeking internships in Data Analytics, Business Intelligence, AI/ML, or Data Science — always excited to connect, share ideas, and explore innovative solutions using data.
             </p>
 
-            <a href="mailto:prateeksn2007@gmail.com" class="magnetic-btn inline-flex items-center gap-4 px-12 py-6 bg-[var(--primary)] rounded-full text-xl font-bold hover:bg-white hover:text-black transition-all duration-500 hover-target mb-16" data-cursor="hover">
+            <a href="mailto:prateeksn2007@gmail.com" class="magnetic-btn inline-flex items-center gap-3 sm:gap-4 px-8 sm:px-12 py-4 sm:py-6 bg-[var(--primary)] rounded-full text-base sm:text-xl font-bold hover:bg-white hover:text-black transition-all duration-500 hover-target mb-12 sm:mb-16" data-cursor="hover">
                 <span>Start a Conversation</span>
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                 </svg>
             </a>
 
-            <div class="flex justify-center gap-8 text-gray-400">
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-8 text-gray-400 text-sm sm:text-base">
                 <a href="https://www.linkedin.com/in/prateekninganuri-383b49367" target="_blank" class="hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">LinkedIn</a>
                 <a href="https://github.com/prateek-ninganuri" target="_blank" class="hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">GitHub</a>
                 <a href="mailto:prateeksn2007@gmail.com" class="hover:text-[var(--primary)] transition-colors hover-target" data-cursor="hover">Email</a>
@@ -973,12 +1004,12 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-16 px-6 border-t border-white/10">
+    <footer class="py-12 sm:py-16 px-6 border-t border-white/10">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="font-display text-2xl font-bold tracking-tighter">
                 PN<span class="text-[var(--primary)]">.</span>
             </div>
-            <div class="text-sm text-gray-500">
+            <div class="text-sm text-gray-500 text-center">
                 &copy; 2026 Prateek Ninganuri. All rights reserved.
             </div>
             <div class="flex gap-6 text-sm text-gray-500">
@@ -990,46 +1021,51 @@
     <script>
         gsap.registerPlugin(ScrollTrigger);
 
-        // ── Custom Cursor ──
+        // ── Detect touch / no-hover devices (mobile & tablets) ──
+        const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+        // ── Custom Cursor (desktop only) ──
         const cursorDot = document.querySelector('.cursor-dot');
         const cursorOutline = document.querySelector('.cursor-outline');
         const hoverTargets = document.querySelectorAll('.hover-target');
 
-        let mouseX = 0, mouseY = 0;
-        let outlineX = 0, outlineY = 0;
+        if (!isTouchDevice) {
+            let mouseX = 0, mouseY = 0;
+            let outlineX = 0, outlineY = 0;
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursorDot.style.left = mouseX + 'px';
-            cursorDot.style.top = mouseY + 'px';
-        });
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+            });
 
-        function animateCursor() {
-            outlineX += (mouseX - outlineX) * 0.15;
-            outlineY += (mouseY - outlineY) * 0.15;
-            cursorOutline.style.left = outlineX + 'px';
-            cursorOutline.style.top = outlineY + 'px';
-            requestAnimationFrame(animateCursor);
+            function animateCursor() {
+                outlineX += (mouseX - outlineX) * 0.15;
+                outlineY += (mouseY - outlineY) * 0.15;
+                cursorOutline.style.left = outlineX + 'px';
+                cursorOutline.style.top = outlineY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            hoverTargets.forEach(target => {
+                target.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
+                target.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+            });
+
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                });
+            });
         }
-        animateCursor();
-
-        hoverTargets.forEach(target => {
-            target.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
-            target.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
-        });
-
-        document.querySelectorAll('.magnetic-btn').forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-            });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0)';
-            });
-        });
 
         // ── Hero Canvas (Particles) ──
         const canvas = document.getElementById('hero-canvas');
@@ -1072,7 +1108,7 @@
 
         function initParticles() {
             particles = [];
-            const count = window.innerWidth < 768 ? 50 : 100;
+            const count = window.innerWidth < 768 ? 40 : 100;
             for (let i = 0; i < count; i++) particles.push(new Particle());
         }
         initParticles();
@@ -1115,43 +1151,45 @@
             .to('#hero-desc', { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.5')
             .to('#hero-cta', { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.5');
 
-        // ── Typography List (Projects) Hover Preview ──
-        const typoItems = document.querySelectorAll('.typo-item');
-        const typoPreview = document.getElementById('typo-preview');
-        const typoPreviewImg = document.getElementById('typo-preview-img');
+        // ── Typography List (Projects) Hover Preview (desktop only) ──
+        if (!isTouchDevice) {
+            const typoItems = document.querySelectorAll('.typo-item');
+            const typoPreview = document.getElementById('typo-preview');
+            const typoPreviewImg = document.getElementById('typo-preview-img');
 
-        typoItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                typoPreviewImg.src = item.dataset.img;
-                typoPreview.classList.add('active');
+            typoItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    typoPreviewImg.src = item.dataset.img;
+                    typoPreview.classList.add('active');
+                });
+                item.addEventListener('mouseleave', () => {
+                    typoPreview.classList.remove('active');
+                });
+                item.addEventListener('mousemove', (e) => {
+                    typoPreview.style.left = (e.clientX + 20) + 'px';
+                    typoPreview.style.top = (e.clientY - 150) + 'px';
+                });
             });
-            item.addEventListener('mouseleave', () => {
-                typoPreview.classList.remove('active');
-            });
-            item.addEventListener('mousemove', (e) => {
-                typoPreview.style.left = (e.clientX + 20) + 'px';
-                typoPreview.style.top = (e.clientY - 150) + 'px';
-            });
-        });
 
-        // ── Certifications Hover Preview ──
-        const certItems = document.querySelectorAll('.cert-card');
-        const certPreview = document.getElementById('cert-preview');
-        const certPreviewImg = document.getElementById('cert-preview-img');
+            // ── Certifications Hover Preview (desktop only) ──
+            const certItems = document.querySelectorAll('.cert-card');
+            const certPreview = document.getElementById('cert-preview');
+            const certPreviewImg = document.getElementById('cert-preview-img');
 
-        certItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                certPreviewImg.src = item.dataset.cert;
-                certPreview.classList.add('active');
+            certItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    certPreviewImg.src = item.dataset.cert;
+                    certPreview.classList.add('active');
+                });
+                item.addEventListener('mouseleave', () => {
+                    certPreview.classList.remove('active');
+                });
+                item.addEventListener('mousemove', (e) => {
+                    certPreview.style.left = (e.clientX + 20) + 'px';
+                    certPreview.style.top = (e.clientY - 150) + 'px';
+                });
             });
-            item.addEventListener('mouseleave', () => {
-                certPreview.classList.remove('active');
-            });
-            item.addEventListener('mousemove', (e) => {
-                certPreview.style.left = (e.clientX + 20) + 'px';
-                certPreview.style.top = (e.clientY - 150) + 'px';
-            });
-        });
+        }
 
         // ── GSAP: typo list items entrance ──
         gsap.from('.typo-item', {
