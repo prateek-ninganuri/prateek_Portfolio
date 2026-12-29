@@ -427,6 +427,93 @@
     </style>
     <base target="_blank">
 </head>
+    <!-- PORTFOLIO UPGRADE: paste all of this just before </body> -->
+<style>
+  .skill-chips { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .skill-chips span { padding:.5rem .9rem; border:1px solid rgba(255,255,255,.15);
+    border-radius:999px; font-size:.875rem; color:#e5e7eb; background:rgba(255,255,255,.04); }
+  .snake-wrap { position:relative; min-width:600px; }
+  .snake-wrap canvas { position:absolute; left:0; bottom:0; width:100%; pointer-events:none; }
+
+  @media (max-width:768px) {
+    /* calmer, more professional mobile view */
+    #hero-canvas, .noise { display:none !important; }
+    .glitch::before, .glitch::after { display:none; }
+    .float-anim { animation:none !important; }
+    #about .absolute.rounded-full { display:none; }          /* floating badges */
+    #about .absolute.inset-0.rounded-3xl { transform:none; } /* tilted backgrounds */
+    #about .-rotate-6 { transform:none; }
+    .marquee-content { animation-duration:35s; }
+    .typo-bg-text { display:none; }
+    .typo-item:hover .typo-name { transform:none; }
+    section { padding-left:1.25rem; padding-right:1.25rem; }
+    #projects { min-height:0; padding:5rem 1.25rem; }
+    .typo-meta { flex-wrap:wrap; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .float-anim, .marquee-content, .glitch::before, .glitch::after { animation:none !important; }
+  }
+</style>
+
+<script>
+(() => {
+  // 1. Skills: replace percentage bars with clean tags
+  document.querySelectorAll('#skills .space-y-4').forEach(list => {
+    const chips = document.createElement('div');
+    chips.className = 'skill-chips';
+    list.querySelectorAll(':scope > div').forEach(row => {
+      const tag = document.createElement('span');
+      tag.textContent = row.querySelector('span').textContent;
+      chips.appendChild(tag);
+    });
+    list.replaceWith(chips);
+  });
+
+  // 2. Snake slithering over the GitHub and LeetCode graphs
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function addSnake(img, area, color) {
+    if (!img) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'snake-wrap';
+    img.before(wrap);
+    wrap.appendChild(img);
+    const cv = document.createElement('canvas');
+    cv.style.height = (area * 100) + '%';
+    wrap.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    const CELL = 12, ROWS = 7, LEN = 14;
+    let step = 0, last = 0, visible = false;
+
+    new IntersectionObserver(e => visible = e[0].isIntersecting).observe(wrap);
+
+    function draw(t) {
+      requestAnimationFrame(draw);
+      if (!visible || t - last < 70) return;
+      last = t;
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (!w || !h) return;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      ctx.clearRect(0, 0, w, h);
+      const cols = Math.floor(w / CELL), rowH = h / ROWS;
+      // zig-zag path, column by column
+      for (let i = 0; i < LEN; i++) {
+        const n = (step - i + cols * ROWS) % (cols * ROWS);
+        const col = Math.floor(n / ROWS);
+        const row = col % 2 ? ROWS - 1 - (n % ROWS) : n % ROWS;
+        ctx.globalAlpha = 1 - i / (LEN + 4);
+        ctx.fillStyle = color;
+        ctx.fillRect(col * CELL + 1, row * rowH + (rowH - 10) / 2, 10, 10);
+      }
+      step = (step + 1) % (cols * ROWS);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  addSnake(document.querySelector('img[src*="ghchart"]'), 1, '#00F0FF');
+  addSnake(document.querySelector('img[src*="leetcard"]'), 0.4, '#FFEA00');
+})();
+</script>
 <body>
 
     <div class="cursor-dot"></div>
